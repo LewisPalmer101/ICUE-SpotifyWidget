@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>'Lyric Stage'</title>
+<link rel="icon" type="image/svg+xml" href="resources/icon.svg" />
+<meta name="x-icue-property" content="connectionCode" data-label="'Connection code'" data-type="textfield" data-default="''"  />
+<meta name="x-icue-property" content="optAccent" data-label="'Accent colour'" data-type="color" data-default="'#1ed760'"  />
+<meta name="x-icue-property" content="optText" data-label="'Text colour'" data-type="color" data-default="'#ffffff'"  />
+<meta name="x-icue-property" content="optBase" data-label="'Background colour'" data-type="color" data-default="'#000000'"  />
+<meta name="x-icue-property" content="optBg" data-label="'Background style'" data-type="combobox" data-default="'tint'" data-values="[{'key':'tint','value':'Album colour'},{'key':'blur','value':'Blurred album art'},{'key':'gradient','value':'Gradient'},{'key':'solid','value':'Plain colour'}]" />
+<meta name="x-icue-property" content="optBlur" data-label="'Blur (blurred art only)'" data-type="slider" data-default="9" data-min="0" data-max="20" data-step="1" />
+<meta name="x-icue-property" content="optBright" data-label="'Brightness (blurred art only)'" data-type="slider" data-default="40" data-min="10" data-max="100" data-step="5" />
+<meta name="x-icue-property" content="optLyricSize" data-label="'Lyric size'" data-type="slider" data-default="100" data-min="70" data-max="150" data-step="5" />
+<meta name="x-icue-property" content="optAlign" data-label="'Lyric alignment'" data-type="tab-buttons" data-default="'left'" data-values="[{'key':'left','value':'Left'},{'key':'center','value':'Centre'}]" />
+<meta name="x-icue-property" content="optLowPower" data-label="'Low power mode'" data-type="switch" data-default="false"  />
+<meta name="x-icue-property" content="optSweep" data-label="'Word-by-word highlight'" data-type="switch" data-default="true"  />
+<meta name="x-icue-property" content="optNudge" data-label="'Lyric timing (tenths of a second)'" data-type="slider" data-default="0" data-min="-30" data-max="30" data-step="1" />
+<meta name="x-icue-property" content="optSide" data-label="'Player side'" data-type="tab-buttons" data-default="'right'" data-values="[{'key':'right','value':'Right'},{'key':'left','value':'Left'}]" />
+<meta name="x-icue-property" content="optWidth" data-label="'Player width'" data-type="slider" data-default="30" data-min="24" data-max="40" data-step="1" />
+<meta name="x-icue-property" content="optLibrary" data-label="'Show playlists'" data-type="switch" data-default="true"  />
+<meta name="x-icue-property" content="optArt" data-label="'Show album art'" data-type="switch" data-default="true"  />
+<meta name="x-icue-property" content="optClock" data-label="'Clock position'" data-type="combobox" data-default="'lib'" data-values="[{'key':'lib','value':'Above playlists'},{'key':'mid','value':'Above lyrics'},{'key':'pl','value':'Above player'},{'key':'off','value':'Hidden'}]" />
+<meta name="x-icue-property" content="opt24h" data-label="'24 hour clock'" data-type="switch" data-default="true"  />
+<meta name="x-icue-property" content="optDate" data-label="'Show date'" data-type="switch" data-default="true"  />
+<meta name="x-icue-property" content="optCorners" data-label="'Button shape'" data-type="tab-buttons" data-default="'round'" data-values="[{'key':'round','value':'Round'},{'key':'soft','value':'Soft'},{'key':'square','value':'Square'}]" />
+<meta name="x-icue-property" content="optFont" data-label="'Font'" data-type="combobox" data-default="'Segoe UI'" data-values="[{'key':'Segoe UI','value':'Segoe UI'},{'key':'Bahnschrift','value':'Bahnschrift'},{'key':'Georgia','value':'Georgia'},{'key':'Consolas','value':'Consolas'}]" />
+<meta name="x-icue-property" content="optTheme" data-label="'Theme'" data-type="combobox" data-default="'custom'" data-values="[{'key':'custom','value':'Use my colours'},{'key':'neon','value':'Neon'},{'key':'midnight','value':'Midnight'},{'key':'sunset','value':'Sunset'},{'key':'minimal','value':'Minimal'}]" />
+<meta name="x-icue-property" content="optUseHi" data-label="'Own highlight colour'" data-type="switch" data-default="false"  />
+<meta name="x-icue-property" content="optHi" data-label="'Highlight colour'" data-type="color" data-default="'#ffffff'"  />
+<meta name="x-icue-property" content="optSpacing" data-label="'Line spacing'" data-type="slider" data-default="100" data-min="50" data-max="250" data-step="10" />
+<meta name="x-icue-property" content="optFade" data-label="'Brightness of other lines'" data-type="slider" data-default="40" data-min="10" data-max="80" data-step="5" />
+<meta name="x-icue-property" content="optBtn" data-label="'Button size'" data-type="slider" data-default="100" data-min="80" data-max="125" data-step="5" />
+<meta name="x-icue-property" content="optShuffle" data-label="'Shuffle'" data-type="switch" data-default="true"  />
+<meta name="x-icue-property" content="optSkip" data-label="'Previous and next'" data-type="switch" data-default="true"  />
+<meta name="x-icue-property" content="optTen" data-label="'10 second buttons'" data-type="switch" data-default="true"  />
+<meta name="x-icue-property" content="optRepeat" data-label="'Repeat'" data-type="switch" data-default="true"  />
+<meta name="x-icue-property" content="optVolume" data-label="'Volume and speaker'" data-type="switch" data-default="true"  />
+<meta name="x-icue-property" content="optClockSize" data-label="'Clock size'" data-type="slider" data-default="100" data-min="60" data-max="130" data-step="5" />
+<meta name="x-icue-property" content="optUseClockCol" data-label="'Own clock colour'" data-type="switch" data-default="false"  />
+<meta name="x-icue-property" content="optClockCol" data-label="'Clock colour'" data-type="color" data-default="'#ffffff'"  />
+<meta name="x-icue-property" content="optSeconds" data-label="'Show seconds'" data-type="switch" data-default="false"  />
+<meta name="x-icue-property" content="optSensors" data-label="'PC temperatures and load'" data-type="switch" data-default="true"  />
+<meta name="x-icue-property" content="optTown" data-label="'Weather town (Open-Meteo)'" data-type="textfield" data-default="''"  />
+<meta name="x-icue-property" content="optUnit" data-label="'Temperature unit'" data-type="combobox" data-default="'c'" data-values="[{'key':'c','value':'Celsius'},{'key':'f','value':'Fahrenheit'}]" />
+<meta name="x-icue-property" content="optIdle" data-label="'Idle screen'" data-type="combobox" data-default="'5'" data-values="[{'key':'0','value':'Off'},{'key':'1','value':'After 1 minute'},{'key':'5','value':'After 5 minutes'},{'key':'15','value':'After 15 minutes'}]" />
+<meta name="x-icue-property" content="optDim" data-label="'Night dimming'" data-type="switch" data-default="false"  />
+<meta name="x-icue-property" content="optDimFrom" data-label="'Dim from (hour)'" data-type="slider" data-default="23" data-min="0" data-max="23" data-step="1" />
+<meta name="x-icue-property" content="optDimTo" data-label="'Dim until (hour)'" data-type="slider" data-default="7" data-min="0" data-max="23" data-step="1" />
+<meta name="x-icue-property" content="optDimLevel" data-label="'Night dim strength'" data-type="slider" data-default="60" data-min="20" data-max="90" data-step="5" />
+<meta name="x-icue-property" content="optSysSensor" data-label="'System temperature sensor'" data-type="sensors-combobox" data-default="plugins.Sensorsdataprovider.getDefaultSensorIdBlock('temperature')" />
+<script type="application/json" id="x-icue-groups">[{"title": "'Spotify and layout'", "properties": ["connectionCode", "optSide", "optWidth", "optLibrary", "optArt", "optSensors", "optSysSensor"]}, {"title": "'Lyrics'", "properties": ["optLyricSize", "optAlign", "optSpacing", "optFade", "optSweep", "optUseHi", "optHi", "optNudge", "optLowPower"]}, {"title": "'Theme'", "properties": ["optTheme", "optAccent", "optText", "optBase", "optBg", "optBlur", "optBright", "optFont", "optCorners", "optDimLevel"]}, {"title": "'Buttons and screen'", "properties": ["optBtn", "optShuffle", "optSkip", "optTen", "optRepeat", "optVolume", "optIdle", "optDim", "optDimFrom", "optDimTo"]}, {"title": "'Clock and weather'", "properties": ["optClock", "opt24h", "optDate", "optSeconds", "optClockSize", "optUseClockCol", "optClockCol", "optTown", "optUnit"]}]</script>
+</head>
+<body>
+<style>
+:root{--accent:#1ed760;--text:#fff;--base:#000;--blur:9vh;--bright:.4;--ls:1;--align:left;--r:9rem;--tint:#2a2a2a;--card:color-mix(in srgb,var(--text) 7%,var(--base));--hover:color-mix(in srgb,var(--text) 11%,transparent);--dim:color-mix(in srgb,var(--text) 64%,transparent)}
+*{box-sizing:border-box;margin:0;padding:0}html{font-size:4vh}
+body{height:100vh;overflow:hidden;background:var(--base);color:var(--text);font-family:"Segoe UI",sans-serif;display:grid;grid-template-columns:26fr 44fr 30fr;grid-template-rows:100%;gap:.3rem;padding:.3rem}
+body.gradient{background:linear-gradient(120deg,var(--base),color-mix(in srgb,var(--accent) 45%,var(--base)))}
+body.gradient,body.blur{--card:#0007}
+#bg{position:fixed;inset:0;width:100%;height:100%;z-index:-1}
+section{min-width:0;min-height:0;padding:.6rem;display:flex;flex-direction:column;gap:.35rem;grid-row:1;background:var(--card);border-radius:.55rem;overflow:hidden}
+body.tint #mid{background:linear-gradient(165deg,var(--tint),color-mix(in srgb,var(--tint) 55%,#000))}
+body.tint #pl{background:linear-gradient(color-mix(in srgb,var(--tint) 70%,var(--base)),var(--card) 75%)}
+button{font:inherit;color:inherit;background:var(--hover);border:0;border-radius:var(--r);min-height:2.1rem;padding:0 .5rem;cursor:pointer;font-weight:600}
+button:active{transform:scale(.94)}button:focus-visible{outline:3px solid var(--text)}button.on{background:var(--text);color:var(--base)}
+svg{width:1.3rem;height:1.3rem;fill:currentColor;vertical-align:middle}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:1.2rem;background:transparent;--v:0%}
+input[type=range]::-webkit-slider-runnable-track{height:.22rem;border-radius:1rem;background:linear-gradient(90deg,var(--accent) var(--v),color-mix(in srgb,var(--text) 25%,transparent) var(--v))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:.6rem;height:.6rem;margin-top:-.19rem;border-radius:50%;background:var(--text)}
+.row{display:flex;gap:.25rem;align-items:center;justify-content:space-between}
+.small button{font-size:.62rem;min-height:1.5rem;white-space:nowrap}
+#lib .small{justify-content:flex-start}
+.one{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex-shrink:0}
+#clock{display:flex;align-items:center;justify-content:space-between;flex-shrink:0;flex-wrap:wrap;gap:0 .6rem;padding:0 .2rem .15rem;color:var(--clock,var(--text))}
+#time{font-size:calc(3.6rem*var(--cs,1));font-weight:700;line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+#date{font-size:calc(.85rem*var(--cs,1));line-height:1.3;opacity:.7;white-space:pre-line;text-align:right}
+body.secs #time{font-size:calc(3.1rem*var(--cs,1))}
+#pl{position:relative;justify-content:center;text-align:center}
+#pl #clock{justify-content:center;padding:0 2.4rem}#pl #time{font-size:calc(2.4rem*var(--cs,1))}#pl #date{text-align:left}
+#gear,#lyr{position:absolute;top:.45rem;z-index:1;width:1.8rem;height:1.8rem;min-height:0;padding:0;border-radius:50%;background:#0005;color:var(--text)}
+#gear{left:.45rem}#lyr{right:.45rem}#gear svg,#lyr svg{width:1rem;height:1rem}#lyr.on{color:var(--accent)}
+#art{flex:1;min-height:0;width:100%;object-fit:contain;cursor:pointer;border-radius:.45rem;object-view-box:inset(0)}
+#art:not([src]),#art[src=""]{visibility:hidden}
+#title{font-size:1.2rem;font-weight:700;text-align:left;padding:0 .2rem}
+#artist{font-size:.85rem;color:var(--dim);text-align:left;padding:0 .2rem;margin-top:-.3rem}
+#seek{flex-shrink:0;margin:0 0 -.45rem}
+.times{font-size:.62rem;color:var(--dim);font-variant-numeric:tabular-nums}
+#transport{justify-content:space-between}
+#transport button{width:calc(2.2rem*var(--bs,1));height:calc(2.2rem*var(--bs,1));min-height:0;padding:0;background:none;position:relative;border-radius:var(--r)}
+#transport button.on{color:var(--accent)}
+#transport button.on::after{content:'';position:absolute;left:calc(50% - .09rem);bottom:0;width:.18rem;height:.18rem;border-radius:50%;background:var(--accent)}
+#transport #play{width:calc(2.8rem*var(--bs,1));height:calc(2.8rem*var(--bs,1));background:var(--text);color:var(--base)}
+#transport #prev svg,#transport #next svg{width:1.6rem;height:1.6rem}
+#back svg,#fwd svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;width:1.55rem;height:1.55rem}
+#back text,#fwd text{fill:currentColor;stroke:none;font-size:8px;font-weight:700;text-anchor:middle}
+#volume button{flex:none;width:1.9rem;height:1.9rem;min-height:0;padding:0;background:none;color:var(--dim)}#volume svg{width:1.05rem;height:1.05rem}
+#lyrics{flex:1;min-height:0;overflow-y:auto;position:relative;scrollbar-width:none;text-align:var(--align)}
+#lyrics p{transform:scale(.8);transform-origin:left center;transition:transform .3s ease-out;font-size:calc(2rem*var(--ls));font-weight:700;letter-spacing:-.01em;line-height:1.2;padding:calc(.3rem*var(--gap,1)) .6rem;opacity:var(--fade,.4);cursor:pointer}
+#lyrics p.past{opacity:calc(var(--fade,.4)*.65)}#lyrics p.now{opacity:1;transform:none}#lyrics.plain p{opacity:.9;transform:none;font-size:calc(1.6rem*var(--ls))}
+#lyrics p.now span{color:var(--hi,var(--text))}
+#lyrics i{font-style:normal;color:color-mix(in srgb,var(--text) 50%,transparent)}#lyrics i.lit{color:var(--hi,var(--text))}
+body.low #lyrics p,body.low #lyrics i{transition:none;will-change:auto}
+#lyrics p:first-child{margin-top:28vh}#lyrics p:last-child{margin-bottom:50vh}
+#list{flex:1;min-height:0;overflow-y:auto;scrollbar-width:none}
+.item{display:flex;align-items:center;gap:.45rem;width:100%;text-align:left;border-radius:.3rem;padding:.2rem .25rem;min-height:2.6rem;background:none}
+.item:hover,.item:active{background:var(--hover)}
+.item img{width:2.2rem;height:2.2rem;border-radius:.2rem;object-fit:cover;flex:none}
+.item span{font-size:.8rem;min-width:0;flex:1;line-height:1.35}.item small{display:block;overflow:hidden;text-overflow:ellipsis;font-size:.65rem;font-weight:400;color:var(--dim)}
+.item.playing span{color:var(--accent)}
+.item,.pinrow{content-visibility:auto;contain-intrinsic-size:auto 2.6rem}
+.pinrow{display:flex;gap:.2rem;align-items:center}.pinrow .item{min-width:0}.pinrow>button:last-child{flex:none;width:2rem;background:none;color:var(--dim)}.pinrow>button.pinned:last-child{color:var(--accent)}
+.keys{display:flex;gap:.15rem;margin-bottom:.15rem}.keys button{flex:1;padding:0;border-radius:.3rem;min-height:1.8rem}
+#query{background:var(--hover);border-radius:var(--r);padding:.2rem .7rem;margin-bottom:.35rem;font-size:.85rem}
+#msg{font-size:.6rem;color:var(--accent);min-height:1.2em}#msg:empty{display:none}
+#menu{display:none;position:fixed;inset:0;z-index:20;background:#0a0a0afc;color:#fff;flex-direction:column;justify-content:center;gap:.6rem;padding:0 8vw}
+#menu button{background:#ffffff1f}#menu button.on{background:var(--accent);color:#000}
+.mrow{display:flex;gap:.35rem;align-items:center}.mrow b{width:6rem;font-size:.8rem}.mrow button{flex:1;font-size:.75rem}
+body.np #art{position:absolute;left:.8rem;top:.8rem;height:calc(100% - 1.6rem);width:auto;aspect-ratio:1}
+body.np #pl{padding-left:calc(100vh + .8rem);padding-right:1.4rem}body.np #title{font-size:2.4rem}body.np #artist{font-size:1.3rem}
+body.np #lyr{display:none}body.np #gear{left:auto;right:.45rem}
+#lyrics,#seek{will-change:transform}.times,#clock{contain:content}
+#sub{display:none;position:absolute;top:2.5rem;right:.45rem;z-index:5;width:9.5rem;flex-direction:column;gap:.25rem;padding:.35rem;border-radius:.6rem;background:#1c1c1cfa;color:#fff;box-shadow:0 .4rem 1.2rem #000a}
+#sub.open{display:flex}#sub button{background:#ffffff1c;font-size:.7rem;min-height:1.9rem;border-radius:min(var(--r),.5rem)}#sub .row button{flex:1}#sub button.on{background:var(--accent);color:#000}
+body.np #sub{display:none}
+#sub{max-width:calc(100% - .9rem)}#sub button{white-space:normal}
+body.centre #lyrics p{transform-origin:center}
+#track{display:flex;align-items:center;gap:.25rem}#names{flex:1;min-width:0;display:flex;flex-direction:column}#names #artist{margin:0}
+#like,#addpl{flex:none;width:2rem;height:2rem;min-height:0;padding:0;background:none;color:var(--dim);font-size:1.3rem;font-weight:400}#like svg{fill:none;stroke:currentColor;stroke-width:2;width:1.15rem;height:1.15rem}
+button#like.on{background:none;color:var(--accent)}#like.on svg{fill:currentColor}
+.pinrow>button.queue:last-child{font-size:1.2rem;color:var(--dim)}
+#wx{flex-basis:100%;font-size:.7rem;opacity:.75;text-align:left}#wx:empty{display:none}#pl #wx{text-align:center}
+#sens{display:flex;justify-content:space-between;gap:.4rem;flex-shrink:0;font-size:.65rem;color:var(--dim);border-top:1px solid var(--hover);padding:.25rem .2rem 0;white-space:nowrap;overflow:hidden}#sens:empty{display:none}#sens b{color:var(--accent)}
+#idle{display:none;position:fixed;inset:0;z-index:15;background:#000;color:#fff;flex-direction:column;align-items:center;justify-content:center}#idle.show{display:flex}
+#itime{font-size:40vh;font-weight:700;line-height:1;font-variant-numeric:tabular-nums}#idate{font-size:8vh;opacity:.7}#iwx{font-size:6vh;opacity:.55;margin-top:2vh}
+#dim{position:fixed;inset:0;z-index:30;background:#000;opacity:0;pointer-events:none}
+#toast{position:fixed;left:50%;bottom:1rem;transform:translateX(-50%);z-index:25;background:#fff;color:#000;font-weight:600;font-size:.75rem;padding:.35rem .9rem;border-radius:2rem;opacity:0;pointer-events:none;max-width:90vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#toast.show{opacity:1}
+#zz{position:fixed;left:50%;top:.3rem;transform:translateX(-50%);z-index:12;font-size:.6rem;background:#000a;color:#fff;padding:.1rem .6rem;border-radius:1rem}#zz:empty{display:none}
+#lib .row.small{flex-wrap:wrap}#transport{gap:1px}#transport button{min-width:0;flex:0 1 auto}#transport #play{flex-shrink:.5}#transport svg{max-width:100%}
+#lib #clock{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-areas:"t d" "t w";align-items:center;gap:0 .5rem;padding:.1rem .3rem .25rem}
+#lib #time{grid-area:t;grid-row:1/3}#lib #date{grid-area:d;align-self:end}#lib #wx{grid-area:w;align-self:start;text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:.75rem;opacity:.95}
+#lib .row.small{flex-wrap:nowrap;gap:.2rem}#lib .row.small button{flex:1 1 auto;padding:0 .2rem;min-width:0;overflow:hidden;text-overflow:ellipsis}
+#list:has(>.pltile){display:grid;grid-template-columns:repeat(auto-fill,minmax(8.5rem,1fr));gap:.3rem;align-content:start}
+.pinrow.pltile{margin:0;gap:0;height:3rem;background:var(--hover);border-radius:.35rem;overflow:hidden;contain-intrinsic-size:auto 3rem}
+.pltile .item{height:100%;min-height:0;padding:0;gap:.35rem;border-radius:0}.pltile .item img{width:3rem;height:3rem;border-radius:0}
+.pltile .item span.one{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:.72rem;font-weight:600;line-height:1.2}.pltile small{display:none!important}
+.pinrow.pltile>button:last-child{width:1.5rem;align-self:stretch;padding:0;border-radius:0;font-size:.8rem;opacity:.55}.pinrow.pltile>button.pinned:last-child{opacity:1}
+#sens{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:.3rem;border:0;padding:0;overflow:visible}
+#sens div{text-overflow:ellipsis;position:relative;background:var(--hover);border-radius:.35rem;padding:.2rem .4rem .4rem;font-size:.63rem;color:var(--text);white-space:nowrap;overflow:hidden;font-variant-numeric:tabular-nums}
+#sens div::before,#sens div::after{content:'';position:absolute;left:.4rem;bottom:.18rem;height:.13rem;border-radius:1rem}
+#sens div::before{right:.4rem;background:color-mix(in srgb,var(--text) 18%,transparent)}#sens div::after{width:calc((100% - .8rem)*var(--load,0));background:var(--accent)}
+#sens div.hot::after{background:#ff5c5c}
+#list>.note{padding:.8rem .6rem;font-size:.8rem;line-height:1.35;color:var(--text)}
+#sens{display:flex;gap:.25rem}#sens div{flex:1 0 auto;padding-left:.3rem;padding-right:.3rem}#sens div::before{left:.3rem;right:.3rem}#sens div::after{left:.3rem;width:calc((100% - .6rem)*var(--load,0))}
+</style>
+<canvas id="bg" width="160" height="44"></canvas>
+<div id="menu"></div>
+<div id="idle"><div id="itime"></div><div id="idate"></div><div id="iwx"></div></div>
+<div id="dim"></div><div id="toast" role="status"></div><div id="zz"></div>
+<section id="lib">
+<div id="clock"><span id="time"></span><span id="date"></span><span id="wx"></span></div>
+<div class="row small"><button data-tab="playlists">Playlists</button><button data-tab="liked">Liked</button><button data-tab="search">Search</button><button data-tab="queue">Up next</button><button data-tab="recent">Recent</button></div>
+<div id="list"></div>
+<div id="sens"></div>
+</section>
+<section id="mid">
+<div id="lyrics"></div>
+</section>
+<section id="pl">
+<button id="lyr" aria-label="Lyrics options"></button><button id="gear" aria-label="Menu"></button>
+<div id="sub"><button id="sing">Lyrics</button><button id="words"></button><div class="row"><button id="early">Sooner</button><button id="late">Later</button></div><button id="sync"></button></div>
+<img id="art" alt="" />
+<div id="track"><div id="names"><div id="title" class="one">Not connected</div><div id="artist" class="one"></div></div><button id="like" aria-label="Save to Liked songs"></button><button id="addpl" aria-label="Add to playlist">+</button></div>
+<input id="seek" type="range" min="0" max="1000" value="0" aria-label="Song position" />
+<div class="row times"><span id="now"></span><span id="dur"></span></div>
+<div class="row" id="transport"><button id="shuf" aria-label="Shuffle"></button><button id="prev" aria-label="Previous song"></button><button id="back" aria-label="Back 10 seconds"></button><button id="play" aria-label="Play or pause"></button><button id="fwd" aria-label="Forward 10 seconds"></button><button id="next" aria-label="Next song"></button><button id="rep" aria-label="Repeat"></button></div>
+<div class="row" id="volume"><button id="mute" aria-label="Mute"></button><input id="vol" type="range" max="100" aria-label="Volume" /><button id="dev" aria-label="Choose speaker"></button></div>
+<div id="msg">Run connect.html on your PC, then paste the code into this widget's settings.</div>
+</section>
+<script>
+const $=i=>document.getElementById(i),API='https://api.spotify.com/v1';
+let cfg={},access='',until=0,pending,state,stamp=0,track='',lines=[],cur=-1,wait=0,drag=false;
+const key=()=>'lyricstage_'+(typeof uniqueId!=='undefined'?uniqueId:'dev');
+const say=t=>$('msg').textContent=t;
+
+function load(){
+  const code=(typeof connectionCode!=='undefined'?String(connectionCode):'').trim();
+  if(!code.includes('|'))return;
+  let s={};try{s=JSON.parse(localStorage.getItem(key()))||{}}catch(e){}
+  if(s.code===code&&cfg.code===code)return;
+  const [id,rt]=code.split('|');
+  cfg=s.code===code?s:{code,id,rt};access='';say('');poll();show('playlists');
+}
+async function renew(){
+  try{const s=JSON.parse(localStorage.getItem(key()));if(s?.code===cfg.code)cfg.rt=s.rt}catch(e){}
+  const r=await fetch('https://accounts.spotify.com/api/token',{method:'POST',body:new URLSearchParams({grant_type:'refresh_token',refresh_token:cfg.rt,client_id:cfg.id})});
+  const j=await r.json();
+  if(!r.ok)throw Error(j.error==='invalid_grant'?'Sign-in expired. Run connect.html again.':'Spotify sign-in failed.');
+  access=j.access_token;until=Date.now()+(j.expires_in-60)*1000;
+  if(j.refresh_token)cfg.rt=j.refresh_token;
+  localStorage.setItem(key(),JSON.stringify(cfg));
+}
+async function api(path,method='GET',body){
+  if(!cfg.rt)throw Error('Add your connection code in the widget settings.');
+  if(Date.now()>until){pending=pending||renew().finally(()=>pending=null);await pending}
+  const sent=Date.now();
+  const r=await fetch(API+path,{method,headers:{Authorization:'Bearer '+access,'Content-Type':'application/json'},body:body&&JSON.stringify(body)});
+  if(r.status===401){until=0;throw Error('Reconnecting to Spotify')}
+  if(r.status===429){wait=Date.now()+15000;throw Error('Spotify asked us to slow down.')}
+  if(!r.ok){const why=r.status===403?await r.text().catch(()=>''):'';const e=Error(r.status===403?(/scope/i.test(why)?'Make a new code with the new connect.html for this.':'Spotify refused that.'):r.status===404?'Open Spotify on your PC first.':r.status>=500?'Spotify is busy, retrying':'Spotify error '+r.status);e.status=r.status;throw e}
+  const at=(sent+Date.now())/2,t=await r.text();try{const j=JSON.parse(t);if(j)j.at=at;return j}catch(e){return null}
+}
+let timer,busy=false,again=false;
+function later(ms){clearTimeout(timer);timer=setTimeout(poll,ms)}
+let burst=0;
+const pace=()=>burst?1200:!state?.is_playing?6000:Math.max(800,Math.min(4000,(state.item?state.item.duration_ms-pos():4000)+400));
+async function poll(){
+  if(busy){again=true;return}
+  if(!cfg.rt||Date.now()<wait)return later(3000);
+  busy=true;
+  try{
+    const s=await api('/me/player');state=s;stamp=s?.at||Date.now();if(burst)burst--;icons();if(failed){failed=false;say('')}
+    const i=s?.item;
+    if(!i){track='';$('title').textContent='Nothing playing';$('artist').textContent='';$('art').removeAttribute('src');tint('')}
+    else{
+      const v=s.device?.volume_percent;
+      if(!vdrag&&v!=null){$('vol').value=v;fill($('vol'))}
+      if(i.uri!==track){
+        track=i.uri;document.querySelectorAll('[data-uri]').forEach(b=>b.classList.toggle('playing',b.dataset.uri===track));$('title').textContent=i.name;$('artist').textContent=(i.artists||[]).map(x=>x.name).join(', ');
+        pics=i.album?.images||[];showArt();const u=pics.at(-1)?.url||'';if(u){cover.src=u;probe.src=u}else tint('');lyrics(i);
+        if(tab==='queue')show('queue');
+      }
+    }
+  }catch(e){failed=true;say(e.message)}
+  finally{busy=false;later(document.hidden?15000:again?500:pace());again=false;kick()}
+}
+async function send(path,method,body){
+  try{
+    if(!state&&path.startsWith('/me/player/play')){
+      const d=(await api('/me/player/devices')).devices;
+      const pc=d.find(x=>x.type==='Computer')||d[0];
+      if(pc)path+='?device_id='+pc.id;
+    }
+    await api(path,method,body);say('');burst=3;later(500);
+  }catch(e){say(e.message)}
+}
+const fill=e=>e.style.setProperty('--v',(e.value-(e.min||0))/((e.max||100)-(e.min||0))*100+'%');
+const pos=()=>state?.item?Math.min(state.progress_ms+(state.is_playing?Date.now()-stamp:0),state.item.duration_ms):0;
+const seek=ms=>{const t=Math.max(0,Math.round(ms));if(state?.item){state.progress_ms=t;stamp=Date.now();kick()}send('/me/player/seek?position_ms='+t,'PUT')};
+
+function note(t){const p=document.createElement('p');p.textContent=t;$('lyrics').className='plain';$('lyrics').replaceChildren(p)}
+const seen=new Map();
+async function lyrics(i){
+  lines=[];cur=-1;offset=timings()[i.uri]||0;syncLabel();note('Finding lyrics');
+  const q=new URLSearchParams({track_name:i.name,artist_name:i.artists?.[0]?.name||''}),secs=Math.round(i.duration_ms/1000);
+  try{
+    let d=seen.get(i.uri);
+    if(!d){
+    let r=await fetch('https://lrclib.net/api/get?'+q+'&album_name='+encodeURIComponent(i.album?.name||'')+'&duration='+secs);
+    d=r.ok?await r.json():null;
+    if(!d?.syncedLyrics){
+      r=await fetch('https://lrclib.net/api/search?'+q);
+      const all=r.ok?await r.json():[];
+      const near=k=>all.filter(x=>x[k]&&Math.abs(x.duration-secs)<4).sort((a,b)=>Math.abs(a.duration-secs)-Math.abs(b.duration-secs))[0];
+      d=near('syncedLyrics')||d||near('plainLyrics');
+    }
+    if(d){if(seen.size>=20)seen.delete(seen.keys().next().value);seen.set(i.uri,d)}
+    }
+    if(i.uri!==track)return;
+    const out=[];
+    for(const raw of (d?.syncedLyrics||'').split('\n')){
+      const text=raw.replace(/\[[^\]]*\]/g,'').trim()||'\u266a';
+      for(const m of raw.matchAll(/\[(\d+):(\d+(?:\.\d+)?)\]/g))out.push({t:(+m[1]*60+ +m[2])*1000,text});
+    }
+    out.sort((a,b)=>a.t-b.t);
+    const texts=out.length?out.map(x=>x.text):(d?.plainLyrics||'').split('\n').filter(Boolean);
+    if(!texts.length)return note(d?.instrumental?'Instrumental':'No lyrics found for this song');
+    $('lyrics').className=out.length?'':'plain';$('lyrics').replaceChildren(...texts.map((t,n)=>{const p=document.createElement('p'),x=document.createElement('span');x.textContent=t;p.append(x);if(out[n])p.onclick=()=>seek(out[n].t-offset-lead);return p}));
+    $('lyrics').scrollTop=0;lines=out;cur=-1;kick();
+  }catch(e){if(i.uri===track)note('Lyrics unavailable right now')}
+}
+let offset=0,vdrag=false,tab='playlists',ver=0,query='';
+const mmss=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
+const I={mic:'M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.9V21h2v-3.1a7 7 0 0 0 6-6.9z',tune:'M3 6h10v2H3zm14 0h4v2h-4zM14 4h2v6h-2zM3 16h4v2H3zm8 0h10v2H11zM8 14h2v6H8z',vol:'M3 9v6h4l5 5V4L7 9zm11-1v8c1.5-.7 2.5-2.2 2.5-4S15.5 8.7 14 8z',dev:'M4 5h16v11H4zM2 18h20v2H2z',shuf:'M10.6 9.2 5.4 4 4 5.4l5.2 5.2zM14.5 4l2 2L4 18.6 5.4 20 18 7.5l2 2V4zm.3 9.4-1.4 1.4 3.1 3.1-2 2.1H20v-5.5l-2 2z',prev:'M6 6h2v12H6zm3.5 6 8.5 6V6z',play:'M8 5v14l11-7z',pause:'M6 5h4v14H6zm8 0h4v14h-4z',next:'M6 18l8.5-6L6 6zM16 6h2v12h-2z',rep:'M7 7h10v3l4-4-4-4v3H5v6h2zm10 10H7v-3l-4 4 4 4v-3h12v-6h-2z'};
+const icon=(id,n)=>$(id).innerHTML='<svg viewBox="0 0 24 24"><path d="'+I[n]+'"/></svg>';
+let shown='';
+function icons(){
+  const k=[state?.is_playing,state?.shuffle_state,state?.repeat_state].join();
+  if(k===shown)return;shown=k;
+  icon('play',state?.is_playing?'pause':'play');icon('rep','rep');
+  if(state?.repeat_state==='track')$('rep').append('1');
+  $('shuf').classList.toggle('on',!!state?.shuffle_state);
+  $('rep').classList.toggle('on',!!state&&state.repeat_state!=='off');
+}
+let last={},ft,split=null;
+const kick=()=>{clearTimeout(ft);ft=setTimeout(follow,0)};
+let low=false;
+let ga;
+function glide(box,to){
+  cancelAnimationFrame(ga);
+  const from=box.scrollTop,d=Math.max(0,Math.min(to,box.scrollHeight-box.clientHeight))-from,t0=performance.now();
+  if(low||Math.abs(d)>box.clientHeight){box.scrollTop=from+d;return}
+  const step=t=>{const x=Math.min(1,Math.max(0,(t-t0)/380));box.scrollTop=from+d*(1-(1-x)**3);if(x<1)ga=requestAnimationFrame(step)};
+  ga=requestAnimationFrame(step);
+}
+function unsplit(){if(split){split.el.textContent=split.text;split=null}}
+function follow(){
+  clearTimeout(ft);
+  if(document.hidden)return;
+  const d=state?.item?.duration_ms||0,at=pos(),t=at+offset+lead,key=Math.floor(at/1000)+'/'+d;
+  if(key!==last.key){last.key=key;$('now').textContent=mmss(at/1000);$('dur').textContent=mmss(d/1000);if(!drag&&d){$('seek').value=at/d*1000;fill($('seek'))}}
+  let n=-1;while(n+1<lines.length&&lines[n+1].t<=t+200)n++;
+  const box=$('lyrics'),ps=box.children,el=ps[n];
+  let next=1000-at%1000;
+  if(lines[n+1])next=Math.min(next,lines[n+1].t-200-t);
+  if(n!==cur){
+    unsplit();cur=n;[...ps].forEach((x,k)=>{x.classList.toggle('now',k===n);x.classList.toggle('past',k<n)});
+    if(el&&words&&!np)glide(box,el.offsetTop-box.clientHeight*.4+el.offsetHeight/2);
+  }
+  if(el&&lines[n]&&words&&!np&&sweep){
+    const span=el.firstChild;
+    if(!split||split.el!==span){
+      unsplit();const text=span.textContent;let c=0;
+      split={el:span,text,words:text.split(/(?<= )/).map(w=>{const x=document.createElement('i');x.textContent=w;const o={x,at:c/text.length};c+=w.length;return o})};
+      span.replaceChildren(...split.words.flatMap(w=>{const v=w.x.textContent;w.x.textContent=v.trimEnd();return v.endsWith(' ')?[w.x,' ']:[w.x]}));
+    }
+    const start=lines[n].t,len=Math.max(1,(lines[n+1]?.t||d)-start)/1.15,done=(t-start)/len;
+    for(const w of split.words){const lit=w.at<=done;w.x.classList.toggle('lit',lit);if(!lit)next=Math.min(next,start+w.at*len-t)}
+  }
+  if(state?.is_playing)ft=setTimeout(follow,Math.max(16,next));
+}
+async function all(path){
+  let out=[],p=path;
+  while(p&&out.length<200){const j=await api(p);out.push(...j.items);p=j.next?.replace(API,'')}
+  return out;
+}
+function item(name,sub,img,fn){
+  const b=document.createElement('button'),t=document.createElement('span'),m=document.createElement('small');
+  b.className='item';b.onclick=fn;
+  if(img){const pic=new Image();pic.alt='';pic.loading='lazy';pic.decoding='async';pic.src=img;pic.onerror=()=>pic.remove();b.append(pic)}
+  t.className='one';t.textContent=name;m.textContent=sub;t.append(m);b.append(t);$('list').append(b);return b;
+}
+const play=body=>send('/me/player/play','PUT',body);
+function tracks(t,ctx){
+  t.forEach((s,n)=>{const b=item(s.name,s.artists?.[0]?.name||'',s.album?.images?.at(-1)?.url,()=>play(ctx?{context_uri:ctx,offset:{uri:s.uri}}:{uris:t.slice(n,n+100).map(x=>x.uri)}));b.dataset.uri=s.uri;b.classList.toggle('playing',s.uri===track)});
+}
+async function show(name,pl){
+  tab=name;const v=++ver;
+  document.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('on',b.dataset.tab===name));
+  $('list').replaceChildren();
+  if(name==='search')return keyboard();
+  try{
+    if(name==='playlists'){
+      const l=await all('/me/playlists?limit=50');
+      if(v===ver)lists(l.filter(Boolean));
+    }else if(name==='queue'){
+      const q=(await api('/me/player/queue')).queue;
+      if(v===ver)tracks(q);
+    }else{
+      if(pl)item('Play all',pl.name,'',()=>play({context_uri:pl.uri}));
+      const l=await all(pl?'/playlists/'+pl.id+'/items?limit=50':'/me/tracks?limit=50');
+      if(v===ver)tracks(l.map(x=>x.item||x.track).filter(x=>x?.uri),pl?.uri);
+    }
+  }catch(e){say(pl&&e.status===403?'Spotify only lists songs for your own playlists. Use Play all.':e.message)}
+}
+function keyboard(){
+  const q=document.createElement('div');q.id='query';q.textContent=query||'Type a song or artist';$('list').append(q);
+  for(const r of ['1234567890','qwertyuiop','asdfghjkl','zxcvbnm',['Space','Delete','Search']]){
+    const d=document.createElement('div');d.className='keys';
+    for(const k of r){const b=document.createElement('button');b.textContent=k;b.onclick=()=>{
+      if(k==='Search')return find();
+      query=k==='Delete'?query.slice(0,-1):query+(k==='Space'?' ':k);q.textContent=query;
+    };d.append(b)}
+    $('list').append(d);
+  }
+}
+async function find(){
+  if(!query.trim())return;
+  const v=++ver;
+  try{
+    const t=(await api('/search?type=track&limit=10&q='+encodeURIComponent(query))).tracks.items;
+    if(v!==ver)return;
+    $('list').replaceChildren();item('New search',query,'',()=>{query='';show('search')});tracks(t);
+  }catch(e){say(e.message)}
+}
+async function devices(){
+  tab='devices';const v=++ver;$('list').replaceChildren();
+  try{
+    const l=(await api('/me/player/devices')).devices;
+    if(v===ver)l.forEach(x=>item(x.name,x.is_active?'Playing here':x.type,'',async()=>{await send('/me/player','PUT',{device_ids:[x.id]});show('playlists')}));
+  }catch(e){say(e.message)}
+}
+const timings=()=>{try{return JSON.parse(localStorage.getItem('lyricstage_timing'))||{}}catch(e){return{}}};
+function syncLabel(){$('sync').textContent=offset?'Timing '+(offset>0?'+':'')+(offset/1000).toFixed(2)+'s \u00b7 reset':'Timing: default';$('words').textContent=words?'Hide lyrics':'Show lyrics';$('sing').classList.toggle('on',document.body.classList.contains('sing'))}
+function nudge(n){
+  offset=n?offset+n:0;
+  const m=timings();delete m[track];if(offset)m[track]=offset;
+  try{localStorage.setItem('lyricstage_timing',JSON.stringify(Object.fromEntries(Object.entries(m).slice(-200))))}catch(e){}
+  syncLabel();kick();
+}
+$('play').onclick=()=>{const was=state?.is_playing;if(state?.item){state.progress_ms=pos();stamp=Date.now();state.is_playing=!was;icons();kick()}send('/me/player/'+(was?'pause':'play'),'PUT')};
+$('next').onclick=()=>send('/me/player/next','POST');
+$('prev').onclick=()=>send('/me/player/previous','POST');
+$('back').onclick=()=>seek(pos()-10000);
+$('shuf').onclick=()=>send('/me/player/shuffle?state='+!state?.shuffle_state,'PUT');
+$('rep').onclick=()=>send('/me/player/repeat?state='+({off:'context',context:'track'}[state?.repeat_state]||'off'),'PUT');
+$('seek').oninput=e=>{drag=true;fill(e.target)};
+$('seek').onchange=e=>{drag=false;if(state?.item)seek(e.target.value/1000*state.item.duration_ms)};
+$('vol').oninput=e=>{vdrag=true;fill(e.target)};
+$('vol').onchange=e=>{vdrag=false;send('/me/player/volume?volume_percent='+e.target.value,'PUT')};
+$('dev').onclick=()=>{if(!V.lib)return say('Turn on Show playlists to pick a speaker.');document.body.classList.remove('sing');np=false;layout();devices()};
+document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>show(b.dataset.tab));
+$('lyr').onclick=e=>{e.stopPropagation();$('sub').classList.toggle('open');syncLabel()};
+$('sub').onclick=e=>e.stopPropagation();
+document.addEventListener('click',()=>$('sub').classList.remove('open'));
+$('sing').onclick=()=>{if(!words)toggleWords();np=false;document.body.classList.toggle('sing');layout();syncLabel();cur=-1;kick()};
+$('words').onclick=()=>{toggleWords();syncLabel()};
+$('early').onclick=()=>nudge(250);$('late').onclick=()=>nudge(-250);$('sync').onclick=()=>nudge(0);
+icons();icon('prev','prev');icon('next','next');icon('shuf','shuf');icon('mute','vol');icon('dev','dev');icon('lyr','mic');icon('gear','tune');
+const skip=(id,d)=>$(id).innerHTML='<svg viewBox="0 0 24 24">'+d+'<text x="12" y="16">10</text></svg>';
+skip('back','<path d="M5 8.5A8.5 8.5 0 1 0 12 4.5H8M11 1.5 8 4.5l3 3"/>');
+skip('fwd','<path d="M19 8.5A8.5 8.5 0 1 1 12 4.5h4M13 1.5l3 3-3 3"/>');
+$('fwd').onclick=()=>seek(pos()+10000);
+$('mute').onclick=()=>{const v=+$('vol').value;if(v)loud=v;const to=v?0:loud;$('vol').value=to;fill($('vol'));send('/me/player/volume?volume_percent='+to,'PUT')};
+const toggleWords=()=>{words=!words;if(!words)document.body.classList.remove('sing');try{localStorage.setItem(wkey(),words?'on':'off')}catch(e){}layout();cur=-1;kick()};
+let lead=0,sweep=true,failed=false,h24=true,showDate=true;
+const g=(f,d)=>{try{const v=f();return v===undefined||v===''?d:v}catch(e){return d}};
+const on=f=>String(g(f,true))!=='false';
+let words=true,loud=50;
+const wkey=()=>'lyricstage_words_'+(typeof uniqueId!=='undefined'?uniqueId:'dev');
+let V={},bases={},local={},np=false;
+const THEMES={custom:['My colours'],neon:['Neon','#39ff88','#ffffff','#07070f','#ff3df2','gradient'],midnight:['Midnight','#6ea8ff','#eaf2ff','#050b1c','#b8dcff','gradient'],sunset:['Sunset','#ff8a4c','#fff6ee','#2a0f24','#ffd166','gradient'],minimal:['Minimal','#e8e8e8','#ffffff','#000000','#ffffff','solid']};
+const ukey=()=>'lyricstage_ui_'+(typeof uniqueId!=='undefined'?uniqueId:'dev');
+const save=()=>{try{localStorage.setItem(ukey(),JSON.stringify(local))}catch(e){}};
+function opt(k,f,d){const b=String(g(f,d)),o=local[k];bases[k]=b;if(o&&o.b===b)return o.v;delete local[k];return g(f,d)}
+function put(k,v){local[k]={v,b:bases[k]};save();apply()}
+const cover=new Image();
+let pics=[];
+function showArt(){const u=((np?pics[0]:pics[1])||pics[0])?.url;if(u&&$('art').getAttribute('src')!==u)$('art').src=u}
+function paint(){
+  const c=$('bg').getContext('2d');
+  if(!cover.naturalWidth||!document.body.classList.contains('blur'))return;
+  c.clearRect(0,0,160,44);
+  c.filter='blur('+g(()=>optBlur,9)/3+'px) saturate(1.7) brightness('+g(()=>optBright,40)/100+')';
+  c.drawImage(cover,-12,-70,184,184);
+}
+cover.onload=paint;
+const probe=new Image();probe.crossOrigin='anonymous';
+const c=document.createElement('canvas').getContext('2d',{willReadFrequently:true});c.canvas.width=c.canvas.height=12;
+probe.onload=()=>{
+  try{
+    c.clearRect(0,0,12,12);c.drawImage(probe,0,0,12,12);
+    const d=c.getImageData(0,0,12,12).data;let r=0,gr=0,bl=0,sum=0;
+    for(let n=0;n<d.length;n+=4){const w=Math.max(d[n],d[n+1],d[n+2])-Math.min(d[n],d[n+1],d[n+2])+8;r+=d[n]*w;gr+=d[n+1]*w;bl+=d[n+2]*w;sum+=w}
+    r/=sum;gr/=sum;bl/=sum;const k=Math.min(2,105/Math.max(r,gr,bl,1));
+    tint('rgb('+[r,gr,bl].map(v=>Math.round(v*k)).join()+')');
+  }catch(e){tint('')}
+};
+probe.onerror=()=>tint('');
+const tint=v=>v?document.body.style.setProperty('--tint',v):document.body.style.removeProperty('--tint');
+let stamped='';
+function tick(){
+  const d=new Date(),k=[d.getDate(),d.getHours(),d.getMinutes(),V.secs&&d.getSeconds(),h24,showDate].join();
+  if(k===stamped)return;stamped=k;
+  $('time').textContent=d.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit',second:V.secs?'2-digit':undefined,hourCycle:h24?'h23':'h12'}).replace(/\s*[ap]m/i,'');
+  $('date').textContent=d.toLocaleDateString('en-GB',{weekday:'long'})+'\n'+d.toLocaleDateString('en-GB',{day:'numeric',month:'long'});
+  $('date').style.display=showDate?'':'none';
+}
+function layout(){
+  const sing=document.body.classList.contains('sing'),lib=V.lib&&!sing&&!np,mid=words&&!np,flip=g(()=>optSide,'right')==='left';
+  const l=lib?(mid?26:45):0,pw=mid?+g(()=>optWidth,30):100-l,m=mid?100-pw-l:0;
+  document.body.classList.toggle('np',np);
+  $('lib').style.display=lib?'':'none';$('mid').style.display=mid?'':'none';
+  $('art').style.display=V.art||np?'':'none';
+  $('lyr').classList.toggle('on',words);
+  $('lib').style.order=flip?3:1;$('mid').style.order=2;$('pl').style.order=flip?1:3;
+  const cols=[l,m,pw];if(flip)cols.reverse();
+  document.body.style.gridTemplateColumns=cols.filter(Boolean).map(n=>n+'fr').join(' ');
+  let at=g(()=>optClock,'lib');
+  if(at==='lib'&&!lib)at=mid?'mid':'pl';
+  if(at==='mid'&&!mid)at=lib?'lib':'pl';
+  $('clock').style.display=at==='off'?'none':'';
+  if(at!=='off')$(at).prepend($('clock'));
+}
+function apply(){
+  try{local=JSON.parse(localStorage.getItem(ukey()))||{};words=localStorage.getItem(wkey())!=='off'}catch(e){}
+  const bool=v=>String(v)!=='false',yes=f=>String(g(f,false))==='true',show=f=>bool(g(f,true));
+  V={theme:opt('theme',()=>optTheme,'custom'),size:+opt('size',()=>optLyricSize,100),btn:+opt('btn',()=>optBtn,100),lib:bool(opt('lib',()=>optLibrary,true)),art:bool(opt('art',()=>optArt,true)),secs:String(opt('secs',()=>optSeconds,false))==='true'};
+  save();
+  const t=THEMES[V.theme]||THEMES.custom,st=document.body.style,set=(k,v)=>st.setProperty(k,v),b=document.body.classList;
+  const accent=t[1]||g(()=>optAccent,'#1ed760'),text=t[2]||g(()=>optText,'#ffffff'),bg=t[5]||g(()=>optBg,'tint');
+  set('--accent',accent);set('--text',text);set('--base',t[3]||g(()=>optBase,'#000000'));
+  set('--hi',t[4]||(yes(()=>optUseHi)?g(()=>optHi,accent):text));
+  set('--clock',yes(()=>optUseClockCol)?g(()=>optClockCol,text):text);
+  set('--cs',g(()=>optClockSize,100)/100);set('--bs',V.btn/100);set('--ls',V.size/100);
+  set('--gap',g(()=>optSpacing,100)/100);set('--fade',g(()=>optFade,40)/100);
+  paint();set('--align',g(()=>optAlign,'left'));b.toggle('centre',g(()=>optAlign,'left')==='center');
+  set('--r',{round:'9rem',soft:'.5rem',square:'0px'}[g(()=>optCorners,'round')]);
+  st.fontFamily='"'+g(()=>optFont,'Segoe UI')+'","Segoe UI",sans-serif';
+  b.toggle('gradient',bg==='gradient');b.toggle('tint',bg==='tint');b.toggle('blur',bg==='blur');paint();low=String(g(()=>optLowPower,false))==='true';sweep=!low&&on(()=>optSweep);b.toggle('low',low);unsplit();b.toggle('secs',V.secs);
+  $('bg').style.display=bg==='blur'?'':'none';
+  $('shuf').style.visibility=show(()=>optShuffle)?'':'hidden';
+  $('rep').style.visibility=show(()=>optRepeat)?'':'hidden';
+  for(const id of ['prev','next'])$(id).style.display=show(()=>optSkip)?'':'none';
+  for(const id of ['back','fwd'])$(id).style.display=show(()=>optTen)?'':'none';
+  $('volume').style.display=show(()=>optVolume)?'':'none';
+  lead=g(()=>optNudge,0)*100;h24=on(()=>opt24h);showDate=on(()=>optDate);
+  layout();tick();cur=-1;kick();
+}
+function menu(){
+  const m=$('menu');m.replaceChildren();m.style.display='flex';
+  const row=(label,items)=>{
+    const d=document.createElement('div'),h=document.createElement('b');d.className='mrow';h.textContent=label;d.append(h);
+    for(const [name,active,fn] of items){const b=document.createElement('button');b.textContent=name;b.classList.toggle('on',active);b.onclick=()=>{fn();if(m.style.display!=='none')menu()};d.append(b)}
+    m.append(d);
+  };
+  const sw=(name,k)=>[name,V[k],()=>put(k,!V[k])],step=(k,by,lo,hi)=>()=>put(k,Math.min(hi,Math.max(lo,V[k]+by)));
+  const close=()=>m.style.display='none';
+  row('Theme',Object.keys(THEMES).map(k=>[THEMES[k][0],V.theme===k,()=>put('theme',k)]));
+  row('Lyric text',[['Smaller',false,step('size',-10,70,150)],['Bigger',false,step('size',10,70,150)]]);
+  row('Buttons',[['Smaller',false,step('btn',-5,80,125)],['Bigger',false,step('btn',5,80,125)]]);
+  row('Show',[['Lyrics',words,()=>toggleWords()],sw('Playlists','lib'),sw('Album art','art'),sw('Seconds','secs')]);
+  row('',[['Now playing',np,()=>{close();$('art').onclick()}],['Reset to iCUE settings',false,()=>{local={};save();apply()}],['Close',false,close]]);
+}
+function lists(l){
+  let pins=[];try{pins=JSON.parse(localStorage.getItem('lyricstage_pins'))||[]}catch(e){}
+  $('list').replaceChildren();
+  [...l].sort((a,b)=>pins.includes(b.id)-pins.includes(a.id)).forEach(x=>{
+    const on=pins.includes(x.id),b=item(x.name,on?'Pinned':'Playlist',x.images?.at(-1)?.url,()=>show('songs',x)),w=document.createElement('div'),star=document.createElement('button');
+    w.className='pinrow';star.textContent=on?'\u2605':'\u2606';star.classList.toggle('pinned',on);star.setAttribute('aria-label','Pin playlist');
+    star.onclick=()=>{try{localStorage.setItem('lyricstage_pins',JSON.stringify(on?pins.filter(i=>i!==x.id):[...pins,x.id]))}catch(e){}lists(l)};
+    b.replaceWith(w);w.append(b,star);
+  });
+}
+$('gear').onclick=menu;
+$('art').onclick=()=>{np=!np;document.body.classList.remove('sing');showArt();layout();cur=-1;kick()};
+const boot=()=>{apply();load()};
+setInterval(tick,1000);tick();
+later(3000);document.addEventListener('visibilitychange',()=>{if(!document.hidden){kick();later(0)}});
+apply();
+icueEvents={onICUEInitialized:boot,onDataUpdated:boot};
+if(typeof iCUE_initialized!=='undefined'&&iCUE_initialized)boot();
+// ---- extras: heart, queue, add to playlist, recently played, sleep, idle, night dim, PC sensors, weather
+let toastT;
+const toast=t=>{$('toast').textContent=t;$('toast').classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>$('toast').classList.remove('show'),2600)};
+const enc=encodeURIComponent;
+const showLib=()=>{if(!V.lib){toast('Turn on Show playlists first.');return false}document.body.classList.remove('sing');np=false;layout();return true};
+
+// heart
+let likedUri='',liked=false;
+const I_HEART='M12 21 3.6 12.8a5.4 5.4 0 0 1 7.6-7.7l.8.8.8-.8a5.4 5.4 0 0 1 7.6 7.7z';
+function drawLike(){$('like').innerHTML='<svg viewBox="0 0 24 24"><path d="'+I_HEART+'"/></svg>';$('like').classList.toggle('on',liked)}
+async function checkLiked(uri){
+  likedUri=uri;liked=false;drawLike();
+  try{const r=await api('/me/library/contains?uris='+enc(uri));if(uri===likedUri){liked=!!r?.[0];drawLike()}}catch(e){}
+}
+$('like').onclick=async()=>{
+  const uri=state?.item?.uri;if(!uri)return;const want=!(likedUri===uri&&liked);
+  try{await api('/me/library?uris='+enc(uri),want?'PUT':'DELETE');likedUri=uri;liked=want;drawLike();toast(want?'Saved to Liked songs':'Removed from Liked songs')}catch(e){toast(e.message)}
+};
+const baseLyrics=lyrics;
+lyrics=i=>{checkLiked(i.uri);return baseLyrics(i)};
+
+// add to playlist
+$('addpl').onclick=async()=>{
+  const song=state?.item;if(!song)return toast('Play a song first.');
+  if(!showLib())return;
+  tab='addto';const v=++ver;document.querySelectorAll('[data-tab]').forEach(b=>b.classList.remove('on'));$('list').replaceChildren();
+  try{
+    const me=await api('/me'),all_=await all('/me/playlists?limit=50');if(v!==ver)return;
+    item('Cancel','Back to playlists','',()=>show('playlists'));
+    all_.filter(p=>p&&(p.collaborative||p.owner?.id===me.id)).forEach(p=>item(p.name,'Add "'+song.name+'"',p.images?.at(-1)?.url,async()=>{
+      try{await api('/playlists/'+p.id+'/items','POST',{uris:[song.uri]});toast('Added to '+p.name);show('playlists')}catch(e){toast(e.message)}
+    }));
+  }catch(e){toast(e.message)}
+};
+
+// add to queue: a button on every song row
+async function queueSong(s){try{await api('/me/player/queue?uri='+enc(s.uri),'POST');toast('Queued: '+s.name)}catch(e){toast(e.message)}}
+tracks=function(t,ctx){
+  t.forEach((s,n)=>{
+    const b=item(s.name,s.artists?.[0]?.name||'',s.album?.images?.at(-1)?.url,()=>play(ctx?{context_uri:ctx,offset:{uri:s.uri}}:{uris:t.slice(n,n+100).map(x=>x.uri)}));
+    b.dataset.uri=s.uri;b.classList.toggle('playing',s.uri===track);
+    const w=document.createElement('div'),q=document.createElement('button');w.className='pinrow';q.textContent='+';q.className='queue';q.setAttribute('aria-label','Add to queue');q.onclick=()=>queueSong(s);
+    b.replaceWith(w);w.append(b,q);
+  });
+};
+
+// recently played
+const baseShow=show;
+show=async function(name,pl){
+  if(name!=='recent')return baseShow(name,pl);
+  tab=name;const v=++ver;document.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('on',b.dataset.tab===name));$('list').replaceChildren();
+  try{
+    const r=await api('/me/player/recently-played?limit=50');if(v!==ver)return;
+    const seenUri=new Set();const played=(r?.items||[]).map(x=>x.track).filter(s=>s?.uri&&!seenUri.has(s.uri)&&seenUri.add(s.uri));
+    if(played.length)tracks(played);else listNote('Spotify has no recently played songs for this account yet.');
+  }catch(e){
+    if(v!==ver)return;
+    listNote(/connect\.html/.test(e.message)?'Your connection code is too old for Recent. Run the latest connect.html, then paste the new code into Connection code in iCUE.':'Could not load Recent: '+e.message);
+  }
+};
+
+function listNote(t){const d=document.createElement('div');d.className='note';d.textContent=t;$('list').replaceChildren(d)}
+
+// sleep timer
+let sleepAt=0,sleepMins=0;
+function setSleep(m){sleepMins=m;sleepAt=m?Date.now()+m*60000:0;beat1()}
+const baseMenu=menu;
+menu=function(){
+  baseMenu();
+  const d=document.createElement('div'),h=document.createElement('b');d.className='mrow';d.id='sleeprow';h.textContent='Sleep';d.append(h);
+  for(const m of [0,15,30,60]){const b=document.createElement('button');b.textContent=m?m+' min':'Off';b.classList.toggle('on',sleepMins===m);b.onclick=()=>{setSleep(m);menu()};d.append(b)}
+  $('menu').insertBefore(d,$('menu').lastChild);
+};
+$('gear').onclick=menu;
+
+// weather (Open-Meteo): only the town name and its coordinates are sent
+let town='',unit='c',place=null,wxAt=0,wx='';
+const sky=c=>c===0?'Clear':c<3?'Partly cloudy':c===3?'Cloudy':c<50?'Fog':c<60?'Drizzle':c<70?'Rain':c<80?'Snow':c<85?'Showers':c<90?'Snow showers':'Thunder';
+const symbol=c=>c===0?'\u2600\ufe0f':c<3?'\u26c5':c<50?'\u2601\ufe0f':c<70?'\ud83c\udf27\ufe0f':c<80?'\u2744\ufe0f':c<85?'\ud83c\udf27\ufe0f':c<90?'\u2744\ufe0f':'\u26c8\ufe0f';
+async function weather(){
+  if(!town){wx='';return paintWx()}
+  wxAt=Date.now();const asked=town+unit;
+  try{
+    if(!place||place.q!==town){
+      const g=await (await fetch('https://geocoding-api.open-meteo.com/v1/search?count=1&language=en&name='+enc(town))).json(),r=g.results?.[0];
+      if(!r){wx='Town not found';return paintWx()}
+      place={q:town,name:r.name,lat:r.latitude,lon:r.longitude};
+    }
+    const f=await (await fetch('https://api.open-meteo.com/v1/forecast?latitude='+place.lat+'&longitude='+place.lon+'&current=temperature_2m,weather_code'+(unit==='f'?'&temperature_unit=fahrenheit':''))).json();
+    if(asked!==town+unit)return;
+    wx=symbol(f.current.weather_code)+' '+Math.round(f.current.temperature_2m)+'\u00b0 '+sky(f.current.weather_code)+' \u00b7 '+place.name;
+  }catch(e){wx='';wxAt=Date.now()-18*60000}
+  paintWx();
+}
+function paintWx(){$('wx').textContent=wx;$('wx').title='Weather data by Open-Meteo.com';$('iwx').textContent=wx?wx+'  \u00b7  Open-Meteo':''}
+
+// idle screen, night dimming, sleep countdown: one check a second
+let idleMins=5,quietSince=Date.now(),dim={on:false,from:23,to:7,level:60};
+function beat1(){
+  const now=Date.now(),d=new Date(),h=d.getHours();
+  if(sleepAt&&now>=sleepAt){sleepAt=0;sleepMins=0;if(state?.is_playing){state.progress_ms=pos();state.is_playing=false;icons();kick();send('/me/player/pause','PUT')}toast('Sleep timer: paused')}
+  $('zz').textContent=sleepAt?'Sleep '+Math.ceil((sleepAt-now)/60000)+' min':'';
+  const night=dim.on&&(dim.from<=dim.to?h>=dim.from&&h<dim.to:h>=dim.from||h<dim.to);
+  $('dim').style.opacity=night?dim.level/100:0;
+  if(state?.is_playing||!cfg.rt)quietSince=now;
+  const idle=idleMins>0&&now-quietSince>=idleMins*60000;
+  $('idle').classList.toggle('show',idle);
+  if(idle){$('itime').textContent=d.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit',hourCycle:h24?'h23':'h12'}).replace(/\s*[ap]m/i,'');$('idate').textContent=d.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'})}
+  if(town&&now-wxAt>20*60000)weather();
+}
+$('idle').onclick=()=>{quietSince=Date.now();beat1()};
+setInterval(beat1,1000);
+
+// PC sensors from iCUE's own sensor plugin
+const sens={api:null,next:0,waiting:new Map(),shown:new Map(),on:true};
+const ask=(method,...a)=>new Promise(res=>{const id=++sens.next;sens.waiting.set(id,res);sens.api[method](id,...a);setTimeout(()=>{if(sens.waiting.delete(id))res(null)},5000)});
+function paintSensors(){
+  const by={};for(const s of sens.shown.values()){const n=parseFloat(s.value);if(Number.isFinite(n))(by[s.group]??={})[s.temp?'t':'l']={n,text:Math.round(n)+s.units.trim()}}
+  $('sens').replaceChildren(...(sens.on?['CPU','GPU','RAM','SYS']:[]).filter(g=>by[g]).map(g=>{
+    const x=document.createElement('div'),b=document.createElement('b'),{t,l}=by[g];b.textContent=g;x.append(b,' '+[t,l].filter(Boolean).map(v=>v.text).join(' \u00b7 '));
+    x.style.setProperty('--load',Math.min(1,Math.max(0,(l?l.n:0)/100)));x.classList.toggle('hot',!!t&&t.n>=(t.text.endsWith('F')?185:85));return x}));
+}
+async function startSensors(){
+  const p=window.plugins?.Sensorsdataprovider;if(!p||sens.api)return;sens.api=p;
+  p.asyncResponse.connect((id,v)=>{const f=sens.waiting.get(id);if(f){sens.waiting.delete(id);f(v)}});
+  p.sensorValueChanged?.connect((id,v)=>{const s=sens.shown.get(id);if(s){s.value=v;paintSensors()}});
+  const found={},byName={},temps=[];
+  for(const id of (await ask('getAllSensorIds'))||[]){
+    const type=await ask('getSensorType',id);if(type!=='temperature'&&type!=='load')continue;
+    const kind=await ask('getSensorKind',id),label=(await ask('getSensorName',id))+' '+(await ask('getSensorDeviceName',id));
+    const key=type==='temperature'?(kind==='cpu-temp'?'CPU t':kind==='gpu-temp'?'GPU t':null):kind==='gpu-load'?'GPU l':kind==='memory-load'?'RAM l':/cpu|processor|core|ryzen|intel/i.test(label)&&!/gpu|geforce|radeon|memory/i.test(label)?'CPU l':null;
+    if(key&&!found[key])found[key]=id;
+    if(type==='temperature')temps.push({id,label});
+    if(!key&&type==='temperature'){
+      const k=/gpu|geforce|radeon|rtx/i.test(label)?'GPU t':/cpu|processor|package|ryzen|intel/i.test(label)?'CPU t':null;
+      if(k&&!byName[k])byName[k]=id;
+    }
+  }
+  for(const k in byName)found[k]??=byName[k];
+  sens.found=found;sens.temps=temps;
+  for(const key of ['CPU t','CPU l','GPU t','GPU l','RAM l']){
+    const id=found[key];if(!id)continue;
+    sens.shown.set(id,{group:key.slice(0,3),temp:key.endsWith('t'),value:await ask('getSensorValue',id),units:(await ask('getSensorUnits',id))||''});
+  }
+  await pickSys();
+}
+let sysRun=0;
+async function pickSys(){
+  if(!sens.temps)return paintSensors();
+  const run=++sysRun,used=[sens.found['CPU t'],sens.found['GPU t']],free=sens.temps.filter(s=>!used.includes(s.id));
+  const chosen=String(g(()=>optSysSensor,'')),auto=free.find(s=>/motherboard|mainboard|system|chipset|\bpch\b|board/i.test(s.label)&&!/gpu|geforce|radeon|cpu/i.test(s.label));
+  const id=free.some(s=>s.id===chosen)?chosen:auto?.id;
+  const value=id&&await ask('getSensorValue',id),units=id&&await ask('getSensorUnits',id);
+  if(run!==sysRun)return;
+  for(const [k,v] of sens.shown)if(v.group==='SYS')sens.shown.delete(k);
+  if(id)sens.shown.set(id,{group:'SYS',temp:true,value,units:units||''});
+  paintSensors();
+}
+window.pluginSensorsdataproviderEvents={onInitialized:startSensors};
+setTimeout(startSensors,2000);
+
+function extraSettings(){
+  idleMins=+g(()=>optIdle,'5');
+  dim={on:String(g(()=>optDim,false))==='true',from:+g(()=>optDimFrom,23),to:+g(()=>optDimTo,7),level:+g(()=>optDimLevel,60)};
+  sens.on=String(g(()=>optSensors,true))!=='false';pickSys();
+  const t=String(g(()=>optTown,'')).trim(),u=g(()=>optUnit,'c');
+  if(t!==town||u!==unit){town=t;unit=u;wx='';weather()}
+  beat1();
+}
+extraSettings();
+const before=icueEvents;
+icueEvents={onICUEInitialized:()=>{before.onICUEInitialized();extraSettings()},onDataUpdated:()=>{before.onDataUpdated();extraSettings()}};
+drawLike();
+const baseLists=lists;
+lists=l=>{baseLists(l);$('list').querySelectorAll('.pinrow').forEach(w=>w.classList.add('pltile'))};
+if(tab==='playlists'&&cfg.rt)show('playlists');
+</script>
+</body>
+</html>

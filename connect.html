@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lyric Stage: connect Spotify</title>
+<style>
+body{font-family:"Segoe UI",system-ui,sans-serif;background:#121212;color:#fff;max-width:40rem;margin:2rem auto;padding:0 1rem;line-height:1.5}
+input,textarea{width:100%;box-sizing:border-box;padding:.6rem;border-radius:.4rem;border:1px solid #444;background:#1e1e1e;color:#fff;font:inherit}
+button{margin:.6rem 0;padding:.6rem 1.2rem;border:0;border-radius:2rem;background:#1ed760;color:#000;font:600 1rem "Segoe UI",sans-serif;cursor:pointer}
+code{background:#222;padding:.1rem .3rem;border-radius:.2rem}#msg{color:#ffb454}
+</style>
+</head>
+<body>
+<h1>Connect Spotify</h1>
+<p>In your app at developer.spotify.com/dashboard, the Redirect URI must be <code>http://127.0.0.1:8888/callback</code>.</p>
+<h3>1. Sign in</h3>
+<input id="cid" placeholder="Client ID" autocomplete="off">
+<button id="go">Sign in with Spotify</button>
+<h3>2. Paste the address</h3>
+<p>After you agree, the new tab says it can't connect. That's expected. Copy its whole address and paste it here.</p>
+<input id="url" placeholder="http://127.0.0.1:8888/callback?code=..." autocomplete="off">
+<button id="make">Make my connection code</button>
+<h3>3. Copy your code into the widget's settings</h3>
+<textarea id="out" rows="4" readonly></textarea>
+<button id="copy">Copy</button>
+<p id="msg" role="status"></p>
+<p>Treat the code like a password.</p>
+<script>
+const $=i=>document.getElementById(i),REDIRECT='http://127.0.0.1:8888/callback';
+const SCOPES='user-read-playback-state user-modify-playback-state user-read-currently-playing playlist-read-private playlist-read-collaborative user-library-read user-library-modify playlist-modify-public playlist-modify-private user-read-recently-played';
+const b64=a=>btoa(String.fromCharCode(...new Uint8Array(a))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+let verifier='',state='';
+$('go').onclick=async()=>{
+  const id=$('cid').value.trim();if(!id)return $('msg').textContent='Paste your Client ID first.';
+  verifier=b64(crypto.getRandomValues(new Uint8Array(64)));state=b64(crypto.getRandomValues(new Uint8Array(16)));
+  const tab=window.open('about:blank','_blank');
+  const challenge=b64(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(verifier)));
+  const url='https://accounts.spotify.com/authorize?'+new URLSearchParams({response_type:'code',client_id:id,scope:SCOPES,redirect_uri:REDIRECT,state,code_challenge_method:'S256',code_challenge:challenge});
+  if(tab){tab.opener=null;tab.location=url}else location.href=url;
+  $('msg').textContent='Keep this page open.';
+};
+$('make').onclick=async()=>{
+  try{
+    const u=new URL($('url').value.trim()),code=u.searchParams.get('code'),id=$('cid').value.trim();
+    if(!verifier)throw Error('Press "Sign in with Spotify" first, on this same page.');
+    if(!code||u.searchParams.get('state')!==state)throw Error('That address does not match this sign-in. Try step 1 again.');
+    const r=await fetch('https://accounts.spotify.com/api/token',{method:'POST',body:new URLSearchParams({grant_type:'authorization_code',code,redirect_uri:REDIRECT,client_id:id,code_verifier:verifier})});
+    const j=await r.json();
+    if(!r.ok)throw Error(j.error_description||j.error||'Spotify said no.');
+    $('out').value=id+'|'+j.refresh_token;$('msg').textContent='Done. Copy the code.';
+  }catch(e){$('msg').textContent=e.message}
+};
+$('copy').onclick=()=>{$('out').select();navigator.clipboard?.writeText($('out').value).catch(()=>document.execCommand('copy'))};
+</script>
+</body>
+</html>
